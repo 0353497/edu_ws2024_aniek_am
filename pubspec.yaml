@@ -1,0 +1,24 @@
+name: edu_ws2024_aniek_am
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ^3.8.1
+
+dependencies:
+  flutter:
+    sdk: flutter
+  sensors_plus: ^7.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+  - assets/module_a_am/media-files/images/
+  - assets/module_a_am/media-files/icons/
+  - assets/module_a_am/media-files/audio/
