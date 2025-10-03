@@ -125,7 +125,10 @@ class _GamePageState extends State<GamePage>
                   Text("0"),
                 ],
               ),
-              Text("${elapsedTime.inSeconds} s"),
+              Text(
+                "${elapsedTime.inSeconds} s",
+                style: TextStyle(color: Colors.yellow),
+              ),
             ],
           ),
           SizedBox(width: 50),
