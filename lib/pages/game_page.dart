@@ -41,26 +41,28 @@ class _GamePageState extends State<GamePage>
   }
 
   void onTick(Duration duration) async {
-    elapsedTime = duration;
-    if (elapsedTime.inSeconds % 5 == 0 &&
-        elapsedTime.inMilliseconds % 5000 < 50) {
+    setState(() {
+      elapsedTime = duration;
+    });
+    if (elapsedTime.inSeconds % 5 == 0) {
       if (Random().nextDouble() > .5) {
-        isCoin = false;
+        setState(() {
+          isCoin = false;
+        });
       } else {
-        isCoin = true;
+        setState(() {
+          isCoin = true;
+        });
       }
 
-      setState(() {
-        tressPos = Alignment(0, .7);
-        showObsticale = !showObsticale;
-        obsticalePos = Alignment(1.5, 0.8);
-      });
-
-      await Future.delayed(Duration(milliseconds: 10));
-      setState(() {
-        tressPos = Alignment(0, .7);
-        obsticalePos = Alignment(-1, 0.8);
-      });
+      moveObsticale();
+      setState(() {});
+    } else {
+      if (showObsticale) {
+        setState(() {
+          showObsticale = false;
+        });
+      }
     }
   }
 
@@ -141,7 +143,7 @@ class _GamePageState extends State<GamePage>
                 });
               }
             },
-            onLongPressEnd: (details) {
+            onLongPressCancel: () {
               setState(() {
                 isInvincable = false;
                 playerColor = widget.playerColor;
@@ -308,6 +310,23 @@ class _GamePageState extends State<GamePage>
       playerPos = Alignment(1, 0.8);
     });
   }
+
+  void moveObsticale() async {
+    setState(() {
+      tressPos = Alignment(0, .7);
+      showObsticale = true;
+      obsticalePos = Alignment(1.5, 0.8);
+    });
+
+    await Future.delayed(Duration(milliseconds: 1000));
+    if (mounted) {
+      setState(() {
+        tressPos = Alignment(0, .7);
+        obsticalePos = Alignment(-1, 0.8);
+        showObsticale = true;
+      });
+    }
+  }
 }
 
 class RightRotation extends StatelessWidget {
@@ -317,12 +336,12 @@ class RightRotation extends StatelessWidget {
     required this.child,
   });
 
-  final AsyncSnapshot asyncSnapshot;
+  final AsyncSnapshot<AccelerometerEvent> asyncSnapshot;
   final Widget child;
   @override
   Widget build(BuildContext context) {
     return Transform.rotate(
-      angle: (asyncSnapshot.data?.x.isNegative ?? false)
+      angle: (asyncSnapshot.data != null && asyncSnapshot.data!.x.isNegative)
           ? pi / 10 - (asyncSnapshot.data!.x * 0.1)
           : pi / 10,
       child: child,
